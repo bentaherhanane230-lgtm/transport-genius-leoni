@@ -1,17 +1,20 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import path from "node:path";
+
+const rootDir = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   plugins: [react()],
   resolve: {
     alias: [
-      { find: "@/components/ui", replacement: path.resolve(__dirname, ".") },
-      { find: "@/components/charts", replacement: path.resolve(__dirname, ".") },
-      { find: "@/components", replacement: path.resolve(__dirname, ".") },
-      { find: "@/hooks", replacement: path.resolve(__dirname, ".") },
-      { find: "@/lib", replacement: path.resolve(__dirname, ".") },
-      { find: "@", replacement: path.resolve(__dirname, ".") }
-    ]
-  }
+      { find: "@/components/ui", replacement: rootDir },
+      { find: "@/components/charts", replacement: rootDir },
+      { find: "@/components", replacement: rootDir },
+      { find: "@/hooks", replacement: rootDir },
+      { find: "@/lib", replacement: rootDir },
+      { find: "@", replacement: rootDir },
+    ],
+  },
 });
