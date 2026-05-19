@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import * as XLSX from "xlsx";
-import Sidebar from "@/components/sidebar";
+import { Sidebar } from "@/components/sidebar";
 import Header from "@/components/header";
 import KpiCards from "@/components/kpi-cards";
 import CostChart from "@/components/charts/cost-chart";
