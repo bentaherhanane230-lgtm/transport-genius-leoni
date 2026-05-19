@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import * as XLSX from "xlsx";
-import { Sidebar } from "@/components/sidebar";
+import { Sidebar, SidebarProvider } from "@/components/sidebar";
 import Header from "@/components/header";
 import KpiCards from "@/components/kpi-cards";
 import CostChart from "@/components/charts/cost-chart";
@@ -69,7 +69,8 @@ export default function App() {
   }
 
   return (
-    <main className="min-h-screen" style={{ background: "radial-gradient(circle at top right, rgba(14,116,144,0.12) 0%, transparent 35%), #020617" }}>
+    <SidebarProvider>
+      <main className="min-h-screen" style={{ background: "radial-gradient(circle at top right, rgba(14,116,144,0.12) 0%, transparent 35%), #020617" }}>
       <div className="flex min-h-screen">
         <Sidebar active={active} setActive={setActive} />
         <section className="flex-1 p-4 lg:p-8 min-w-0">
@@ -136,6 +137,7 @@ export default function App() {
           )}
         </section>
       </div>
-    </main>
+      </main>
+    </SidebarProvider>
   );
 }
